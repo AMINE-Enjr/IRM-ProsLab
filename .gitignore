@@ -1,0 +1,11 @@
+/data/*
+!/data/README.md
+/results/
+*.nii
+*.nii.gz
+*.dcm
+*.mhd
+*.mha
+*.raw
+*.mat
+*.asv
