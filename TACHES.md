@@ -28,6 +28,8 @@ Ce document répartit le travail Python entre les trois membres. La version 2 de
 
 ## Membre 2 — branche `rapport`
 
+Le rapport et le pitch sont dans [rapport.md](rapport/rapport.md), [rapport.docx](rapport/rapport.docx) et [pitch_5_min.md](rapport/pitch_5_min.md).
+
 - [ ] Rédiger dans `rapport/` l’introduction, la problématique et le contexte médical. Expliquer l’intérêt de la mesure du volume et le principe de l’approximation par ellipsoïde. Citer les sources médicales consultées.
 - [ ] Présenter les données, les deux canaux, les annotations, l’espacement des voxels et les limites des deux cas sans TZ distincte. Distinguer développement, comparaison appariée et évaluation automatique.
 - [ ] Rédiger la section éthique. Mentionner le caractère pédagogique du prototype, sans usage clinique, la licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) et [Antonelli et al., « The Medical Segmentation Decathlon », Nature Communications, 2022](https://doi.org/10.1038/s41467-022-30695-9).
