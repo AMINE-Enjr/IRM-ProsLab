@@ -1,0 +1,34 @@
+{
+  "cas": "prostate_31",
+  "dimensions_xyz": [
+    320,
+    320,
+    20
+  ],
+  "origine_indices": 0,
+  "orientation": "RAS",
+  "source": "automatique",
+  "exemples": [
+    "prostate_06",
+    "prostate_07",
+    "prostate_21",
+    "prostate_24",
+    "prostate_34",
+    "prostate_42"
+  ],
+  "minimum_xyz": [
+    116,
+    128,
+    4
+  ],
+  "maximum_xyz": [
+    200,
+    196,
+    15
+  ],
+  "voxel_xyz": [
+    152,
+    162,
+    10
+  ]
+}

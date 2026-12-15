@@ -1,0 +1,18 @@
+{
+  "results\\evaluation_28\\manuel_7\\annotations\\prostate_06.json": "db5d10ff46db3427001606624888c011f8ca752a95181da8f7a6aa908df6cffc",
+  "results\\evaluation_28\\manuel_7\\annotations\\prostate_07.json": "f230fa263a700441032e81ca6011f48af9641e2669d8490555fb15e08c76876b",
+  "results\\evaluation_28\\manuel_7\\annotations\\prostate_21.json": "005e32f69285ac39a4a37cff51274bd63d094c687fb90a3948f931596848cd38",
+  "results\\evaluation_28\\manuel_7\\annotations\\prostate_24.json": "a6495db034e8bfe8207a74062dea5afbb31286cbb7aa710ef852922c15720c87",
+  "results\\evaluation_28\\manuel_7\\annotations\\prostate_31.json": "23297bf29e69a48eebe0adcab5fe06d84ce1aa833b0ee80ae2147dc77f5ca7fb",
+  "results\\evaluation_28\\manuel_7\\annotations\\prostate_34.json": "fe68b7bf1bce28b1d800f347c16a0866ca7fe7051cc622202c01e04ab3e4857f",
+  "results\\evaluation_28\\manuel_7\\annotations\\prostate_42.json": "9cf6fdbc7ab5d4c3717272a348bcc55ff81dc02dd857afcbf916dec3823cdf36",
+  "results\\evaluation_28\\repartition_42.json": "8c4a1baf1d2e124b8865ab55f25b3bb5234f8557a885a42b835dd5e32225b314",
+  "results\\version_2\\limites\\prostate_00.json": "82056f16727859e30b5c2c96e4846b972c1eea96c0d2f47ef1e29927663c0373",
+  "results\\version_2\\limites\\prostate_01.json": "9f5dfa7abe02f2189cc73be2af592498a55571081c1797a6162b7032cc92f932",
+  "results\\version_2\\limites\\prostate_02.json": "dd21aef4e825d8fae3358c00e3bc27394dbce5683e8f8aae5d5c5c61c3e3ff69",
+  "results\\version_2\\limites\\prostate_41.json": "c27662437e0f8655c7463792163c1b210739de66e38758ed31971ea5798de542",
+  "results\\germes\\prostate_00.json": "37c34bd5dcb969fed59309b38e8484c435d46b25eb0d6605e36906a77769d6a4",
+  "results\\germes\\prostate_01.json": "ed6144f71b0d25433919bb337b411dbafa61d70c3ca47a2d3304921953bda17f",
+  "results\\germes\\prostate_02.json": "6524baff3b3604f405d0042a0db96bf1475077b776949a2c7096e5b4242475f2",
+  "results\\germes\\prostate_41.json": "0aeddbe537e7ae1ceac5afd0f91e5bb7eaa080c76a1770131c4ce5ce628e0d79"
+}

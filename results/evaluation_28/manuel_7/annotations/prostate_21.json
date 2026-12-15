@@ -1,0 +1,29 @@
+{
+  "cas": "prostate_21",
+  "dimensions_xyz": [
+    320,
+    320,
+    20
+  ],
+  "origine_indices": 0,
+  "orientation": "RAS",
+  "source": "saisie manuelle",
+  "voxel_xyz": [
+    174,
+    164,
+    10
+  ],
+  "minimum_xyz": [
+    116,
+    130,
+    5
+  ],
+  "maximum_xyz": [
+    203,
+    194,
+    14
+  ],
+  "coin": null,
+  "valide": true,
+  "coupe": 14
+}

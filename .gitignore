@@ -9,3 +9,36 @@
 *.raw
 *.mat
 *.asv
+
+# Donnees et fichiers locaux Python
+Task05_Prostate/
+*.nii*
+*.tar*
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+/IRM_prostate.pdf
+/Demo Py.py
+*.pyc
+*.zip
+*.gz
+*.7z
+*.nrrd
+*.ima
+*.dicom
+*.npy
+*.npz
+*.h5
+*.pt
+*.pth
+.env
+.env.*
+*.pem
+*.key
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+._*
+/liste_commit.txt

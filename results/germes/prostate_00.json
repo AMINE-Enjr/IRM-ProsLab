@@ -1,0 +1,16 @@
+{
+  "cas": "prostate_00",
+  "voxel_xyz": [
+    133,
+    175,
+    7
+  ],
+  "origine_indices": 0,
+  "dimensions_xyz": [
+    320,
+    320,
+    15
+  ],
+  "orientation": "RAS",
+  "source": "clic manuel"
+}

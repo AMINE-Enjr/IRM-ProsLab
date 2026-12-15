@@ -1,0 +1,7 @@
+# Conserver les octets des fichiers vérifiés par empreinte SHA-256.
+*.py -text
+*.json -text
+*.png binary
+*.ipynb -text
+*.csv -text
+*.cmd text eol=crlf

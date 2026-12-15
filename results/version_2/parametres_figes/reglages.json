@@ -1,0 +1,33 @@
+{
+  "developpement": [
+    "prostate_00",
+    "prostate_01",
+    "prostate_02",
+    "prostate_41"
+  ],
+  "pretraitement": "diffusion + N4",
+  "versions": {
+    "numpy": "2.2.5",
+    "scipy": "1.18.1",
+    "SimpleITK": "2.5.8",
+    "scikit-image": "0.26.0",
+    "nibabel": "5.5.0"
+  },
+  "empreintes": {
+    "cohorte.py": "2bf213d9478faf5bdcbf7a5c6efb03eae0652d94b29d496b200c0fa9c7fc0f06",
+    "comparaison.py": "fbd0ad2a588ae7e29e4c0df31a4bd2887d4564660b97f5d165f12bb3ade51dbb",
+    "figures_phase2.py": "afe0c3068f239549534165f6ee345611472f1a53b7553df90d80293fb097b8ec",
+    "figures_versions.py": "ac3889747cf8cad8a3fd023d31e08f6d2edffbf038ed50eb5e969d7df86aa4a4",
+    "germes.py": "95003dcd104f95763a3db37d577955af002ee441348e9587af96ee7e2b66cfc2",
+    "io.py": "d3ed376634c1bfa82e29d3980eae47d811388262f74c9f2315b5abc30bb8cbf9",
+    "limites.py": "30c1cd77cf44d95496522bd0bec0d34c06151570a46a915bc57a070eb4c3ffed",
+    "metriques.py": "5b09766439767bc6c8cee432fc6b72f12065981eaddbfc996e5b6809853f6850",
+    "phase1.py": "e268e5af5860d735493a95dcbf49557aff1d1abfcc72e494d661d93a0a8b2c64",
+    "phase2.py": "86cb10f59cc91727b2d35c448c0319a23092eb7bd2e297d8844b5ed550e84ad8",
+    "pretraitement.py": "947faaa0d8576b2b828c5e293ef32e13e5a218ef2d7b6b04b632d67db3d1026e",
+    "segmentation.py": "4091d5a99ea63981e5d6e389e7653544bf1c41f675ca278433aac52ca9a3c87f",
+    "visualisation.py": "3354547faf60ccc9f186a36a1d469a82fccb4f542314e6027a6728149972b673",
+    "volumes.py": "a395ebabc15d045f3da1d51b80fada03666a54715099c2a92fb782ebf7ec145d",
+    "__init__.py": "78ea974187a246eb4cd3b852510f13e6508fe08d5b3fad28999b972e73f64c30"
+  }
+}

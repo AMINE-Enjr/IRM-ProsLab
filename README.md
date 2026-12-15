@@ -40,3 +40,9 @@ Le programme exporte les masques et mesures dans un fichier MAT, un tableau CSV,
 
 ## État du projet
 Version initiale : algorithmes, démonstration synthétique et tests de calcul fournis. Exécution MATLAB et validation sur des IRM annotées à effectuer. L'interface App Designer n'est pas encore implémentée.
+
+## Projet Python — IRM de la prostate
+
+Le [guide Python](README_Python.md) décrit les phases 1 et 2 sur les données publiques du Medical Segmentation Decathlon. Il présente les deux méthodes de segmentation et la comparaison des initialisations manuelle et automatique.
+
+Consulter le [tableau des mesures](results/evaluation_28/bilan_v2.csv) et les [figures de comparaison](results/evaluation_28/figures/). Les figures et le notebook contiennent des coupes illustratives dérivées du jeu public, sous [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Les volumes médicaux et les masques complets restent exclus du dépôt.

@@ -1,0 +1,21 @@
+{
+  "cas": "prostate_02",
+  "minimum_xyz": [
+    121,
+    164,
+    6
+  ],
+  "maximum_xyz": [
+    208,
+    223,
+    20
+  ],
+  "origine_indices": 0,
+  "dimensions_xyz": [
+    320,
+    320,
+    24
+  ],
+  "sha256_germe": "6524baff3b3604f405d0042a0db96bf1475077b776949a2c7096e5b4242475f2",
+  "source": "tracé manuel"
+}
