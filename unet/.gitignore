@@ -1,2 +1,6 @@
 runs/
 runs_v2/
+*.rar
+*.bundle
+*.ckpt
+*.safetensors
