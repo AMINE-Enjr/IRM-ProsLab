@@ -44,3 +44,12 @@ affine de l’image. patients.csv contient les Dice 3D individuels et summary.cs
 les effectifs, moyennes, écarts types échantillonnaux et médianes. Deux masques
 vides donnent 1. Les scores zonaux des cas 18 et 32 restent vides. Effectifs
 attendus de 32 pour la glande et 30 par zone. Aucun résultat réel avant entraînement.
+
+## Essai court sur GPU
+
+Depuis la racine, lancer `python -m unet.smoke` avec le Python du projet.
+Le chemin du dossier Task05_Prostate peut aussi être fourni en argument.
+Deux patients du groupe d’apprentissage du premier pli servent à vérifier deux
+époques avec reprise entre les deux. Le test contrôle la progression d’AdamW
+et affiche le pic de mémoire PyTorch. Les poids temporaires sont supprimés.
+Aucune prédiction sur le pli réservé et aucun score de performance.

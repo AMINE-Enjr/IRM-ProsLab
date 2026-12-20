@@ -93,14 +93,18 @@ def reports(rows, folder):
     return summary
 
 
-def fit_fold(cases, held, fold, folder, epochs, batch_size):
+def fit_fold(cases, held, fold, folder, epochs, batch_size, *,
+             device="cuda", stop_after=None, evaluate_held=True):
+    if stop_after is not None and evaluate_held:
+        raise ValueError("Partial runs cannot evaluate held-out patients")
+    cuda = device == "cuda"
     folder.mkdir(exist_ok=True)
     train = sorted(set(cases) - set(held))
     config = dict(train=train, held=held, fold=fold, batch=batch_size, epochs=epochs)
     torch.manual_seed(42 + fold)
-    model = network().cuda()
+    model = network().to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=0.001)
-    scaler = torch.amp.GradScaler("cuda")
+    scaler = torch.amp.GradScaler("cuda", enabled=cuda)
     path = folder / "last.pt"
     start = 0
     if path.exists():
@@ -111,19 +115,20 @@ def fit_fold(cases, held, fold, folder, epochs, batch_size):
         opt.load_state_dict(state["optimizer"])
         scaler.load_state_dict(state["scaler"])
         torch.set_rng_state(state["cpu"])
-        torch.cuda.set_rng_state(state["gpu"])
+        if cuda:
+            torch.cuda.set_rng_state(state["gpu"])
         start = state["epoch"]
     if start < epochs:
         data = TensorDataset(*(torch.cat(items) for items in zip(
             *(slices(pid, cases[pid]) for pid in train))))
         loader = DataLoader(data, batch_size=batch_size, shuffle=True)
-        for epoch in range(start, epochs):
+        for epoch in range(start, min(epochs, stop_after or epochs)):
             model.train()
             for x, y, partial in loader:
                 opt.zero_grad(set_to_none=True)
-                with torch.autocast("cuda", dtype=torch.float16):
-                    logits = model(x.cuda())
-                loss = objective(logits, y.cuda(), partial.cuda())
+                with torch.autocast("cuda", dtype=torch.float16, enabled=cuda):
+                    logits = model(x.to(device))
+                loss = objective(logits, y.to(device), partial.to(device))
                 if not torch.isfinite(loss):
                     raise FloatingPointError("Non-finite loss")
                 scaler.scale(loss).backward()
@@ -132,10 +137,11 @@ def fit_fold(cases, held, fold, folder, epochs, batch_size):
             tmp = path.with_suffix(".tmp")
             torch.save(dict(config=config, model=model.state_dict(), optimizer=opt.state_dict(),
                             scaler=scaler.state_dict(), epoch=epoch + 1,
-                            cpu=torch.get_rng_state(), gpu=torch.cuda.get_rng_state()), tmp)
+                            cpu=torch.get_rng_state(), gpu=torch.cuda.get_rng_state() if cuda else None), tmp)
             tmp.replace(path)
             print(f"Fold {fold}, epoch {epoch + 1}/{epochs}", flush=True)
-    return evaluate(model, cases, held, fold, folder)
+    if evaluate_held:
+        return evaluate(model, cases, held, fold, folder)
 
 
 def train_all(root, epochs, *, batch_size=2, output=HERE / "runs", confirm=False):
