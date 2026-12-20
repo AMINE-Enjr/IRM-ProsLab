@@ -57,3 +57,38 @@ class Tests(unittest.TestCase):
             f.write_text(json.dumps(meta))
             with self.assertRaises(ValueError):
                 manifest(root)
+
+    def test_restore_legacy_and_reject_invalid(self):
+        from unittest.mock import patch
+        from .pipeline import fit_fold
+        x = torch.randn(2, 2, 64, 64)
+        sample = (x, torch.ones(2, 64, 64, dtype=torch.long), torch.zeros(2, dtype=torch.bool))
+        with tempfile.TemporaryDirectory() as tmp, patch("unet.pipeline.slices", return_value=sample):
+            folder = Path(tmp)
+            path = folder / "last.pt"
+
+            def run(stop):
+                fit_fold({"example": None}, [], 1, folder, 3, 2, device="cpu",
+                         stop_after=stop, evaluate_held=False)
+
+            run(1)
+            state = torch.load(path, weights_only=True)
+            del state["precision"]
+            state["scaler"] = {"scale": 512.0}
+            torch.save(state, path)
+            original = path.read_bytes()
+            run(2)
+            self.assertEqual(original, (folder / "before-fp32-epoch-1.pt").read_bytes())
+            saved = torch.load(path, weights_only=True)
+            self.assertEqual(saved["epoch"], 2)
+            self.assertEqual(saved["precision"], "fp32")
+            self.assertEqual(int(saved["optimizer"]["state"][0]["step"]), 2)
+            valid = path.read_bytes()
+            x.fill_(float("nan"))
+            with self.assertRaisesRegex(FloatingPointError, "inputs"):
+                run(3)
+            self.assertEqual(valid, path.read_bytes())
+            saved["optimizer"]["state"][0]["exp_avg"].fill_(float("inf"))
+            torch.save(saved, path)
+            with self.assertRaisesRegex(FloatingPointError, "saved optimizer"):
+                run(3)

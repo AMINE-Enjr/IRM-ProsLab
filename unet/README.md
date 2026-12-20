@@ -31,9 +31,9 @@ L’absence de distinction dans le masque ne traduit aucune absence anatomique.
 ## Exécution ultérieure
 
 La fonction train_all exige une confirmation explicite et CUDA. AdamW,
-taux 0,001, précision mixte FP16, lots de deux. En cas de mémoire insuffisante,
+taux 0,001, précision FP32, lots de deux. En cas de mémoire insuffisante,
 utiliser un lot de un dans un nouveau dossier. Les poids, l’optimiseur,
-le facteur de mise à l’échelle et les états aléatoires sont sauvegardés à
+les états aléatoires sont sauvegardés à
 chaque fin d’époque dans unet/runs par pli. Relancer avec les mêmes arguments
 pour reprendre. Employer un dossier neuf si les données ou le code changent.
 Sur Colab, choisir un dossier persistant hors du dépôt et des données.
@@ -53,3 +53,11 @@ Deux patients du groupe d’apprentissage du premier pli servent à vérifier de
 époques avec reprise entre les deux. Le test contrôle la progression d’AdamW
 et affiche le pic de mémoire PyTorch. Les poids temporaires sont supprimés.
 Aucune prédiction sur le pli réservé et aucun score de performance.
+
+## Reprise après une perte non finie
+
+Les anciennes sauvegardes FP16 sont contrôlées puis copiées dans le même
+dossier avant reprise en FP32. AdamW et les états aléatoires sont restaurés.
+Le facteur de mise à l’échelle FP16 ne sert plus. Les époques déjà terminées
+restent en précision mixte. Consigner cette transition dans le rapport.
+Une erreur numérique arrête le calcul avant de remplacer la sauvegarde.

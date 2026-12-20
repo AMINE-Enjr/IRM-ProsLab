@@ -1,5 +1,6 @@
 """Phase 4. Importing this module never starts training."""
 import csv
+import shutil
 import json
 from pathlib import Path
 
@@ -93,6 +94,17 @@ def reports(rows, folder):
     return summary
 
 
+def validate_state(tree, name):
+    if isinstance(tree, dict):
+        for key, value in tree.items():
+            validate_state(value, f"{name}.{key}")
+    elif isinstance(tree, (list, tuple)):
+        for index, value in enumerate(tree):
+            validate_state(value, f"{name}[{index}]")
+    elif torch.is_tensor(tree) and not torch.isfinite(tree).all():
+        raise FloatingPointError(f"Non-finite {name}. Checkpoint not replaced.")
+
+
 def fit_fold(cases, held, fold, folder, epochs, batch_size, *,
              device="cuda", stop_after=None, evaluate_held=True):
     if stop_after is not None and evaluate_held:
@@ -104,42 +116,57 @@ def fit_fold(cases, held, fold, folder, epochs, batch_size, *,
     torch.manual_seed(42 + fold)
     model = network().to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=0.001)
-    scaler = torch.amp.GradScaler("cuda", enabled=cuda)
     path = folder / "last.pt"
     start = 0
     if path.exists():
         state = torch.load(path, map_location="cpu", weights_only=True)
         if config != state["config"]:
             raise ValueError("Checkpoint configuration mismatch. Use a new output folder.")
+        validate_state(state["model"], "saved model")
+        validate_state(state["optimizer"], "saved optimizer")
         model.load_state_dict(state["model"])
         opt.load_state_dict(state["optimizer"])
-        scaler.load_state_dict(state["scaler"])
         torch.set_rng_state(state["cpu"])
         if cuda:
             torch.cuda.set_rng_state(state["gpu"])
         start = state["epoch"]
+        if "precision" not in state and start < epochs:
+            backup = folder / f"before-fp32-epoch-{start}.pt"
+            if not backup.exists():
+                tmp = backup.with_suffix(".tmp")
+                shutil.copyfile(path, tmp)
+                tmp.replace(backup)
+            print("Preserved original checkpoint", backup, flush=True)
+        print(f"Fold {fold}: restored epoch {start}, FP32", flush=True)
     if start < epochs:
         data = TensorDataset(*(torch.cat(items) for items in zip(
             *(slices(pid, cases[pid]) for pid in train))))
         loader = DataLoader(data, batch_size=batch_size, shuffle=True)
         for epoch in range(start, min(epochs, stop_after or epochs)):
             model.train()
-            for x, y, partial in loader:
+            total = 0.
+            for batch, (x, y, partial) in enumerate(loader, 1):
+                where = f"fold {fold}, epoch {epoch + 1}, batch {batch}"
                 opt.zero_grad(set_to_none=True)
-                with torch.autocast("cuda", dtype=torch.float16, enabled=cuda):
-                    logits = model(x.to(device))
+                validate_state(x, f"inputs at {where}")
+                logits = model(x.to(device))
+                validate_state(logits, f"FP32 logits at {where}")
                 loss = objective(logits, y.to(device), partial.to(device))
-                if not torch.isfinite(loss):
-                    raise FloatingPointError("Non-finite loss")
-                scaler.scale(loss).backward()
-                scaler.step(opt)
-                scaler.update()
+                validate_state(loss, f"loss at {where}")
+                loss.backward()
+                norm = torch.nn.utils.get_total_norm(
+                    [p.grad for p in model.parameters() if p.grad is not None])
+                validate_state(norm, f"gradient norm at {where}")
+                opt.step()
+                total += loss.item() * len(x)
+            validate_state(model.state_dict(), "model at " + where)
+            validate_state(opt.state_dict(), "optimizer at " + where)
             tmp = path.with_suffix(".tmp")
             torch.save(dict(config=config, model=model.state_dict(), optimizer=opt.state_dict(),
-                            scaler=scaler.state_dict(), epoch=epoch + 1,
+                            precision="fp32", epoch=epoch + 1,
                             cpu=torch.get_rng_state(), gpu=torch.cuda.get_rng_state() if cuda else None), tmp)
             tmp.replace(path)
-            print(f"Fold {fold}, epoch {epoch + 1}/{epochs}", flush=True)
+            print(f"Fold {fold}, epoch {epoch + 1}/{epochs}, FP32 loss={total / len(data):.5f}", flush=True)
     if evaluate_held:
         return evaluate(model, cases, held, fold, folder)
 
