@@ -116,7 +116,7 @@ def page(i,label,main):
  rect(0,0,595,6,teal);txt(42,39,'IRM-PROSLAB     /     PHASE 04     •     '+label,9,'B',teal)
  txt(42,82,main,21,'B')
  rect(42,793,511,1,'#D7E3EA');txt(42,813,'IRM DE LA PROSTATE     /     TASK05 PROSTATE     •     ÉVALUATION EXPLORATOIRE',8,'B',gray)
- txt(522,813,f'0{i} / 04',8,'B',gray)
+ txt(522,813,f'0{i} / 05',8,'B',gray)
 def table(y,heads,rows,xs,step=25,fs=9.5):
  for j,vals in enumerate([heads]+rows):
   rect(42,y,511,step,navy if not j else ('#EAF4F4' if j%2 else '#F6F9FB'))
@@ -167,4 +167,21 @@ for j in range(2):
 para(653,'Les tirets signalent les zones non évaluables. Les trois Dice PZ inférieurs à 20 % apparaissent en orange.',9)
 title(695,'Traçabilité et limites')
 para(718,'Sources utilisées : Results_V2.zip, patients.csv de V1 et bilan_v2.csv de l’évaluation classique. Les 250 lignes d’historique, les affectations et les statistiques agrégées ont été contrôlées. Les masques et les poids ne figurent pas dans cette archive. Une validation externe indépendante reste nécessaire.',9.6)
+page(5,'REVUE QUALITATIVE','Ce que révèlent les contours sur cinq coupes')
+para(111,'Pour chaque cas, la coupe axiale choisie maximise la surface de la zone périphérique (PZ) de référence. Le cyan délimite la PZ, l’orange la zone transitionnelle (TZ). Les indices de coupe commencent à zéro. Le tableau présente les Dice 3D du volume entier, en pourcentage.',10)
+examples={'02':11,'07':14,'16':12,'24':13,'34':4}
+rows=[]
+for case,z in examples.items():
+ v=t.loc['prostate_'+case]
+ rows.append([case,int(v.fold),z]+[pct(v[k]) for k in ['V1_PZ','V2_PZ','V2_TZ','V2_whole']])
+table(168,['Cas','Pli','Coupe','PZ V1','PZ V2','TZ V2','Glande V2'],rows,[53,102,151,223,303,381,459],23,9.5)
+title(340,'02 et 34  /  Deux zones à nouveau distinctes')
+para(364,'Sur ces deux coupes, V1 dessine essentiellement une seule région orange. V2 retrouve une bande périphérique continue autour de la TZ. Pour le cas 02, cette bande reste un peu moins épaisse que la référence au bas de l’image. Pour le cas 34, V2 restitue la forme en U de la PZ, avec un léger décalage de la limite interne.',10)
+title(450,'07 et 16  /  Deux erreurs de sens opposé')
+para(474,'Pour le cas 07, la TZ prédite par V2 dépasse largement le contour orange de référence, surtout vers le bas de l’image. La PZ se réduit à un petit fragment. Pour le cas 16, V2 couvre davantage de tissu que V1, mais la TZ reste incomplète, avec un bord très irrégulier. La bande cyan de référence ne se distingue pas dans la prédiction V2 sur cette coupe.',10)
+title(561,'24  /  Une limite externe plausible masque une erreur interne')
+para(585,'La PZ de référence forme un croissant continu sous la TZ. V2 ne conserve que deux segments minces sur les côtés. Le Dice de la glande passe de 88,11 % à 88,28 %, tandis que celui de la TZ recule de 89,13 % à 82,41 %. Un bon score global peut donc coexister avec une mauvaise séparation des zones.',10)
+rect(42,665,511,2,teal)
+title(692,'Limites de cette lecture')
+para(716,'Ces exemples réunissent deux cas favorables et les trois plus faibles Dice PZ de V2. Ils illustrent des types d’erreurs sans en estimer la fréquence. Une coupe ne permet pas de conclure à l’absence d’une zone dans tout le volume. Cette revue porte sur les cinq montages fournis, sans nouvelle mesure des masques.',9.7)
 p.save()
