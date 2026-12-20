@@ -1,14 +1,13 @@
-"""Resume the 50-epoch experiment only if a fold 1 checkpoint exists."""
+"""Reprendre les 50 époques si le premier pli possède une sauvegarde."""
 from pathlib import Path
 import sys
 
-from .folds import HERE
+from .folds import ROOT, HERE
 from .pipeline import train_all
 
 
 if __name__ == "__main__":
-    root = (Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() /
-            "Desktop/Mini Project IRM/Mini Project IRM Prostate/Mini Project IRM Prostate/Task05_Prostate")
+    root = (Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT)
     path = HERE / "runs" / "1" / "last.pt"
     if not path.is_file():
         raise FileNotFoundError(f"Cannot resume without {path}")
