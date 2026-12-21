@@ -1,0 +1,4 @@
+cas;source;coupe;debut;fin;droite_gauche_mm;antero_posterieur_mm;hauteur_mm;ellipsoide_ml;reference_ml;ellipsoide_expert_ml;ecart_ml;erreur_pct;ecart_ellipsoides_ml
+prostate_01;results/phase3/manuel/prostate_01.json;11;6;15;64,444444;43,809524;35,999999;53,217581;71,230779;77,789759;-18,013199;-25,288504;-24,572178
+prostate_13;results/phase3/manuel/reprise/prostate_13.json;11;7;15;49,206349;38,095238;32,399999;31,800610;33,598124;37,541540;-1,797514;-5,350042;-5,740930
+prostate_29;results/phase3/manuel/prostate_29.json;8;4;11;60,342830;46,019027;31,999985;46,527690;98,762312;101,461791;-52,234622;-52,889225;-54,934101

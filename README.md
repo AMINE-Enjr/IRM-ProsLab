@@ -1,4 +1,23 @@
-# IRM-ProsLab
+# IRM-ProsLab • Soutenance de génie biomédical
+
+UIB Suptech-Santé Essaouira, 2026–2027. ENNAJJAR Amine, HAIDA Mouad et SGHOUSSI Mohamed Amine. Encadrement par Hamza Sanbouli.
+
+Le projet Python analyse 32 IRM de la prostate. Le rapport final inclut les volumes hors pli du U-Net et les trois mesures manuelles. Les premiers documents de rapport/ et le prototype MATLAB restent disponibles pour retracer le travail.
+
+- [Rapport final](rapport/remise/Rapport_final.pdf) et [version Word](rapport/remise/Rapport_final.docx)
+- [Soutenance PowerPoint](rapport/remise/Soutenance.pptx), [PDF de secours](rapport/remise/Soutenance.pdf) et [préparation orale](rapport/remise/Oral_final.md)
+- [Guide de démonstration et installation](rapport/remise/Guide_final.md), [carnet exécuté](notebooks/05_demo.ipynb) et [guide Python](README_Python.md)
+- [Comparaison sur les 28 patients](rapport/remise/comparaison_28.csv), [lecture manuelle](rapport/remise/mesures_manuelles.csv) et [réseau](unet/README.md)
+
+Télécharger séparément [Task05 Prostate](https://medicaldecathlon.com/) dans Task05_Prostate à la racine. Installer les dépendances avec `python -m pip install -r requirements.txt`. Vérifier le code classique avec `python -m unittest discover -s tests -v` et recalculer les trois mesures avec `python -m src.comparer_manuel`. Les tests du réseau nécessitent son environnement dédié. Consulter les guides avant tout réentraînement.
+
+Prototype pédagogique sans usage clinique. Données CC BY-SA 4.0, Antonelli et al., The Medical Segmentation Decathlon, Nature Communications (2022), https://doi.org/10.1038/s41467-022-30695-9.
+Codex a contribué au code, aux contrôles et à la rédaction. Claude a aidé à rédiger et réviser le rapport et à préparer les consignes pour Codex.
+
+---
+
+# Archive du prototype MATLAB initial
+
 
 Mini-projet de traitement d'images médicales : **segmentation de la prostate en IRM T2 et quantification volumétrique sous MATLAB**.
 

@@ -1,0 +1,6 @@
+# Windows x64, Python 3.13.9, NVIDIA 577.05
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128
+monai==1.6.2
+nibabel==5.5.0
+numpy==2.5.5
