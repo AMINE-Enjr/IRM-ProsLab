@@ -1,9 +1,11 @@
 import csv
+import os
 import json
 import random
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+ROOT = Path(os.environ.get("TASK05_ROOT", HERE.parent / "Task05_Prostate"))
 PARTIAL = {"prostate_18", "prostate_32"}
 
 

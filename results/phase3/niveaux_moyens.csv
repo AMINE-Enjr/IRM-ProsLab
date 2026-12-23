@@ -1,0 +1,25 @@
+﻿groupe;initialisation;methode;niveau;dice;faux_positifs_ml;faux_negatifs_ml
+Développement (4);manuelle;A;Apex;0,590778863;2,00854053;7,53940352
+Développement (4);manuelle;A;Milieu;0,812315955;4,58488122;6,47771066
+Développement (4);manuelle;A;Base;0,678636008;3,66108908;5,06786106
+Développement (4);manuelle;B;Apex;0,580710416;3,40683059;7,13604609
+Développement (4);manuelle;B;Milieu;0,79204338;7,08100559;5,78833883
+Développement (4);manuelle;B;Base;0,672146353;5,27155169;4,3825278
+Automatique (21);automatique;A;Apex;0,63305169;5,5395583;9,33446066
+Automatique (21);automatique;A;Milieu;0,742420172;4,45197848;13,1266636
+Automatique (21);automatique;A;Base;0,53477317;5,0201692;12,5265795
+Automatique (21);automatique;B;Apex;0,61995685;8,19723123;8,37287642
+Automatique (21);automatique;B;Milieu;0,773017465;6,30924834;10,7887401
+Automatique (21);automatique;B;Base;0,551815899;6,69426979;11,6034769
+Comparaison (7);manuelle;A;Apex;0,702903964;4,75981985;4,43182253
+Comparaison (7);manuelle;A;Milieu;0,812543966;4,30207534;6,35658962
+Comparaison (7);manuelle;A;Base;0,632797595;2,28756974;6,26894788
+Comparaison (7);manuelle;B;Apex;0,683903296;6,79666917;3,83111286
+Comparaison (7);manuelle;B;Milieu;0,81258699;5,81127217;5,18568657
+Comparaison (7);manuelle;B;Base;0,644157922;3,31565233;5,51269881
+Comparaison (7);automatique;A;Apex;0,559112024;7,6450605;7,04648827
+Comparaison (7);automatique;A;Milieu;0,675276508;5,50007312;11,3773607
+Comparaison (7);automatique;A;Base;0,503718792;3,2605476;8,49287284
+Comparaison (7);automatique;B;Apex;0,613644033;11,3336526;4,84882012
+Comparaison (7);automatique;B;Milieu;0,760076802;8,0999625;6,84659493
+Comparaison (7);automatique;B;Base;0,57261614;4,22127984;7,14131385

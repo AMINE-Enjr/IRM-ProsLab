@@ -114,10 +114,36 @@ Il s’agit d’une nouvelle règle d’initialisation commune aux deux méthode
 
 Le CSV `results/evaluation_28/bilan_v2.csv` donne les mesures individuelles sur la prostate entière. Les cas 18 et 32 y restent inclus. Le signe de erreur_pct indique une surestimation si positif et une sous-estimation si négatif. Les distances sont en mm, avec ND si une surface est vide. Les figures présentent des moyennes par patient. Les colonnes pire_coupe et dice_coupe concernent le Dice axial minimal. Les planches d’échecs montrent la coupe avec le plus de pixels mal classés pour rendre les erreurs étendues visibles. Le masque expert n’intervient qu’après les prédictions pour les mesures et les figures.
 
+## Phase 3 — volumes et accord des méthodes
+
+Depuis la racine, activer l’environnement du projet. Les 32 références et les 78 masques locaux de la V2 sont nécessaires. Les NIfTI sont exclus de Git. Le CSV seul ne permet pas de retrouver les diamètres. Les calculs utilisent les masques existants sans relancer ni régler la segmentation.
+
+```sh
+python -m src.phase3
+python -m src.accord
+python -m src.figures_phase3
+python -m src.synthese_phase3
+python -m unittest discover -s tests
+```
+
+Ouvrir ensuite `results/phase3/synthese.html` hors ligne. Les fichiers suivants sont dans le même dossier.
+
+- **volumes.csv** contient une ligne par masque. Le programme contrôle les groupes avec `cohorte.csv`, puis les volumes et le Dice avec `bilan_v2.csv`. Les étiquettes positives forment la prostate entière. Les deux cas sans TZ distincte restent inclus.
+- Le comptage multiplie le nombre de voxels par les trois pas natifs en mm et divise par 1 000. Sur la coupe axiale de plus grande aire (première en cas d’égalité), les diamètres sont les étendues droite-gauche et antéro-postérieure du masque, mesurées entre les bords externes des voxels. La hauteur vaut le nombre de coupes de la première à la dernière incluses multiplié par le pas Z de l’en-tête. Ce pas représente ici la distance entre centres de coupes. On ne dispose pas d’une mesure indépendante de l’épaisseur acquise. Le produit des trois diamètres en mm multiplié par π/6 puis divisé par 1 000 donne des mL. Cette convention automatique diffère d’une lecture manuelle. Une forme irrégulière ou oblique peut modifier l’estimation.
+- **paires.csv** donne les points de Bland-Altman. La différence est la première mesure moins la seconde. **statistiques.csv** donne le biais, son IC à 95 % selon Student, les limites d’accord estimées par le biais ± 1,96 écart-type des différences, l’écart absolu moyen et deux tests bilatéraux appariés. Le test de Student porte sur la différence moyenne. Le test exact de Wilcoxon utilise les rangs signés et suppose une distribution symétrique des différences pour interpréter un décalage de position. Les p de Wilcoxon secondaires sont corrigés ensemble par Holm. La comparaison principale des 32 références est séparée. Le faible effectif, les valeurs extrêmes et la dispersion variable avec le volume limitent l’interprétation des tests et des limites d’accord. Une absence de différence significative ne démontre pas l’équivalence.
+- Le comptage de la prédiction vide est nul. Son ellipsoïde est indéfini. Seules les comparaisons qui exigent ses diamètres perdent cette paire. Les valeurs manquantes sont notées ND. Les groupes manuel et automatique des sept mêmes personnes restent séparés.
+- **anisotropie.csv** conserve les simulations pour chaque masque. La grille isotrope centrée de 1 mm utilise le plus proche voisin. La simulation de coupes épaisses conserve une coupe sur deux ou trois, multiplie le pas Z en conséquence et essaie tous les décalages de départ. Chaque coupe conservée reçoit le pas entier, y compris aux extrémités. Cette simulation géométrique ne modélise ni le contraste ni le volume partiel d’une acquisition réelle. Dans **anisotropie_moyenne.csv**, la variation absolue en pourcentage est relative à la même méthode sur la grille native. On moyenne d’abord les décalages de chaque patient, puis les patients. Les dénominateurs nuls sont exclus.
+- **niveaux.csv** et **niveaux_moyens.csv** répartissent l’étendue experte en trois tiers suivant Z en orientation RAS. Les appellations apex, milieu et base sont approximatives. Les débordements au-delà des bornes sont attribués au tiers extrême voisin.
+- **BONUS_PSA_FICTIF.csv** applique un PSA arbitraire identique de 5 ng/mL aux deux volumes issus des références. La densité est le PSA fictif divisé par le volume en cm³. Aucune valeur biologique réelle ni interprétation clinique.
+
+### Mesure manuelle facultative
+
+Après accord de l’équipe pour une nouvelle mesure, lancer par exemple `python -m src.mesure_manuelle prostate_42`. Sur la T2 seule, choisir la coupe de plus grande section apparente. Cliquer sur les deux bords latéraux, puis les bords antérieur et postérieur, sur cette même coupe. Marquer la première et la dernière coupe visibles avec les boutons correspondants. Le programme conserve les clics et la mesure dans un nouveau JSON sous `results/phase3/manuel/`. X et Y sont en coordonnées image à partir de zéro et les numéros de coupe commencent à un. Voir la [comparaison des trois mesures manuelles](rapport/remise/mesures_manuelles.csv).
+
 ## Éthique et attribution
 
 Prototype pédagogique, non destiné à un usage clinique. Données et illustrations dérivées sous [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Les illustrations ajoutent des coupes et des superpositions colorées aux données originales.
 
 Antonelli et al., « The Medical Segmentation Decathlon », Nature Communications, 2022. [Article](https://doi.org/10.1038/s41467-022-30695-9).
 
-IA générative — Codex a aidé à programmer, tester et documenter cette phase. Claude — À COMPLÉTER selon son utilisation effective.
+IA générative — Codex a aidé à programmer, tester et documenter cette phase. Claude a aidé à rédiger et réviser le rapport et à préparer les consignes pour Codex.

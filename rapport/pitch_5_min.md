@@ -1,6 +1,8 @@
+> Document préparatoire de HAIDA Mouad. Les statuts sont ceux du jalon initial. Voir le [rapport final](remise/Rapport_final.pdf).
+
 # Pitch de 5 minutes — IRM-ProsLab
 
-**Moad — branche `rapport`**  
+**HAIDA Mouad — branche `rapport`**
 Durée cible : 5 minutes. Les chiffres cités sont tous issus de `results/evaluation_28/bilan_v2.csv`, de `results/phase3/statistiques.csv` ou des CSV indiqués. Les moyennes sont recalculées depuis ces fichiers.
 
 ---
@@ -35,7 +37,7 @@ En phase 2, nous avons développé deux méthodes de segmentation classique : la
 
 Nous séparons trois groupes : 4 cas de développement, 7 cas appariés évalués avec les deux initialisations, et 21 cas en initialisation automatique seule. Au total, le bilan contient 78 évaluations pour 32 patients distincts.
 
-La phase 3, portée par Amine, compare le volume par comptage des voxels au volume par ellipsoïde, avec Bland-Altman, tests statistiques et étude de l’anisotropie. La phase 4, portée par Sghossi, développe un U-Net avec MONAI. La phase 4 est encore à compléter. »
+La phase 3, portée par Amine, compare le volume par comptage des voxels au volume par ellipsoïde, avec Bland-Altman, tests statistiques et étude de l’anisotropie. La phase 4, portée par SGHOUSSI Mohamed Amine, développe un U-Net avec MONAI. La phase 4 est encore à compléter. »
 
 ---
 
@@ -77,7 +79,7 @@ Premièrement, le prototype est **pédagogique** et **non destiné à un usage c
 
 Deuxièmement, il reste des limites : anisotropicité des voxels, petit effectif, dépendance à l’initialisation, et limites manuelles qui peuvent tronquer la glande. Sur les 4 cas de développement, 10,46 % à 27,92 % de la référence est hors des limites manuelles (`results/version_2/couverture.csv`).
 
-Troisièmement, le travail est réparti ainsi : **Sghossi** sur la branche `unet` pour le U-Net MONAI ; **Amine** pour la fin de la phase 2 et la phase 3, terminée sur `phase3-volumes` ; **Moad** sur la branche `rapport` pour l’introduction, le contexte, les données, l’éthique et ce pitch.
+Troisièmement, le travail est réparti ainsi : **SGHOUSSI Mohamed Amine** sur la branche `unet` pour le U-Net MONAI ; **Amine** pour la fin de la phase 2 et la phase 3, terminée sur `phase3-volumes` ; **HAIDA Mouad** sur la branche `rapport` pour l’introduction, le contexte, les données, l’éthique et ce pitch.
 
 Merci. »
 

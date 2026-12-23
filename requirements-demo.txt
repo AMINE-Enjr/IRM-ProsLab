@@ -1,0 +1,4 @@
+-r requirements.txt
+streamlit==1.53.1
+monai==1.6.2
+torch==2.11.0

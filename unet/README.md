@@ -16,6 +16,10 @@ la construction de V2. Aucun jeu indépendant ne confirme ces performances.
 
 ![Évolution des scores hors pli](bilan/evolution.png)
 
+## Volumes hors pli de la V2
+
+[Guide de mesure et de contrôle](VOLUMES.md) · Exécuter `python -m unet.volumes` sur le poste contenant les prédictions.
+
 ## Consulter le bilan sans GPU
 
 Le carnet contient les sorties enregistrées et ne lance aucun apprentissage.
