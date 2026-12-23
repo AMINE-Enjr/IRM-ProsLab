@@ -1,4 +1,4 @@
-"""V2: patient-separated validation, balanced training and native-grid scoring."""
+"""V2 avec validation par patient, tirage équilibré et scores sur la grille native."""
 import argparse
 import json
 import math
@@ -9,10 +9,9 @@ from statistics import mean
 import torch
 from torch.nn import functional as F
 
-from .folds import HERE, PARTIAL, manifest
+from .folds import ROOT, HERE, PARTIAL, manifest
 from .pipeline import dice, evaluate, network, reports, slices, validate_state, volume
 
-ROOT = Path.home() / "Desktop/Mini Project IRM/Mini Project IRM Prostate/Mini Project IRM Prostate/Task05_Prostate"
 OUT = HERE / "runs_v2"
 
 
@@ -32,7 +31,7 @@ def prepare(cases, ids):
 
 
 def sample_order(y, partial):
-    # Total probability mass per available stratum: PZ, other prostate, empty.
+    # Répartir les tirages entre PZ, autre tissu prostatique et fond seul.
     pz = (y == 1).flatten(1).any(1) & ~partial
     fg = (y > 0).flatten(1).any(1)
     mass = torch.zeros(len(y))
@@ -42,7 +41,7 @@ def sample_order(y, partial):
 
 
 def augment(x, y):
-    # Same spatial transform on both channels and the mask.
+    # Appliquer la même transformation aux deux canaux et au masque.
     if torch.rand(()) < .5:
         x, y = x.flip(2), y.flip(1)
     angle = (torch.rand(len(x), device=x.device) - .5) * math.radians(20)
@@ -61,7 +60,7 @@ def soft_loss(p, t):
 
 
 def objective(z, y, partial, weights):
-    # Marginal likelihood for cases with no reliable zonal boundary.
+    # Sans frontière fiable, additionner les probabilités des deux zones.
     logp = z.log_softmax(1)
     fg = y > 0
     known = ~partial[:, None, None]
@@ -166,7 +165,7 @@ def fit(cases, held, fold, folder, epochs, device, stop=None):
 
 
 def probe(cases, folds, device, steps=40):
-    # Overfit a fixed pair of positive training slices, without augmentation.
+    # Tester la mémorisation de deux coupes positives fixes sans augmentation.
     train, _ = partition(cases, folds[0], 1)
     ids = [p for p in train if p not in PARTIAL][:2]
     torch.manual_seed(43)

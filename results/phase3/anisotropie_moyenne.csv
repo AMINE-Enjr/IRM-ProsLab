@@ -1,0 +1,28 @@
+﻿groupe;initialisation;methode;condition;variation_abs_pct_voxels;variation_abs_pct_ellipsoide;n_voxels;n_ellipsoide
+Expert (32);aucune;expert;Isotrope 1 mm;0,302471893;1,49341391;32;32
+Expert (32);aucune;expert;Pas Z × 2;1,56981974;4,96139067;32;32
+Expert (32);aucune;expert;Pas Z × 3;2,86270573;7,509694;32;32
+Développement (4);manuelle;A;Isotrope 1 mm;0,709344458;1,49102434;4;4
+Développement (4);manuelle;A;Pas Z × 2;4,03391508;6,8019943;4;4
+Développement (4);manuelle;A;Pas Z × 3;5,25224139;9,10174227;4;4
+Développement (4);manuelle;B;Isotrope 1 mm;0,760391035;1,7256982;4;4
+Développement (4);manuelle;B;Pas Z × 2;4,54245542;6,78590585;4;4
+Développement (4);manuelle;B;Pas Z × 3;6,55140361;7,03234199;4;4
+Automatique (21);automatique;A;Isotrope 1 mm;0,65416343;0,824787685;21;21
+Automatique (21);automatique;A;Pas Z × 2;2,37430355;3,21871047;21;21
+Automatique (21);automatique;A;Pas Z × 3;4,29461024;5,84597837;21;21
+Automatique (21);automatique;B;Isotrope 1 mm;0,634354719;0,959035897;21;21
+Automatique (21);automatique;B;Pas Z × 2;2,44885347;3,33540986;21;21
+Automatique (21);automatique;B;Pas Z × 3;3,98433902;4,97275663;21;21
+Comparaison (7);manuelle;A;Isotrope 1 mm;0,704881995;0,949305897;7;7
+Comparaison (7);manuelle;A;Pas Z × 2;3,42626759;4,42123131;7;7
+Comparaison (7);manuelle;A;Pas Z × 3;5,10052746;9,61323616;7;7
+Comparaison (7);manuelle;B;Isotrope 1 mm;0,607186105;1,16616972;7;7
+Comparaison (7);manuelle;B;Pas Z × 2;3,46188674;1,93939272;7;7
+Comparaison (7);manuelle;B;Pas Z × 3;5,29543924;9,32556321;7;7
+Comparaison (7);automatique;A;Isotrope 1 mm;1,07979802;1,42147962;6;6
+Comparaison (7);automatique;A;Pas Z × 2;1,97461591;2,23064369;6;6
+Comparaison (7);automatique;A;Pas Z × 3;3,26384999;4,01433373;6;6
+Comparaison (7);automatique;B;Isotrope 1 mm;1,09612858;1,39797634;7;7
+Comparaison (7);automatique;B;Pas Z × 2;1,90113354;2,39085239;7;7
+Comparaison (7);automatique;B;Pas Z × 3;2,86597659;4,73015895;7;7

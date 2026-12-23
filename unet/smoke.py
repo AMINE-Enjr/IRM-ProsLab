@@ -1,4 +1,4 @@
-"""Two short epochs with a fresh model and optimizer restored between them."""
+"""Vérifier la restauration du modèle et de l’optimiseur entre deux courtes époques."""
 import sys
 import tempfile
 from pathlib import Path
@@ -6,7 +6,7 @@ from pathlib import Path
 import torch
 
 from .pipeline import fit_fold, manifest
-from .folds import PARTIAL
+from .folds import ROOT, PARTIAL
 
 
 def smoke(cases, folds, device="cuda"):
@@ -47,6 +47,5 @@ def smoke(cases, folds, device="cuda"):
 
 
 if __name__ == "__main__":
-    root = (Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() /
-            "Desktop/Mini Project IRM/Mini Project IRM Prostate/Mini Project IRM Prostate/Task05_Prostate")
+    root = (Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT)
     smoke(*manifest(root))

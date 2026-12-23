@@ -1,4 +1,4 @@
-"""Phase 4. Importing this module never starts training."""
+"""Phase 4. L’importation du module ne lance aucun apprentissage."""
 import csv
 import shutil
 import json
@@ -42,7 +42,7 @@ def slices(pid, pair):
 
 
 def objective(logits, y, partial):
-    # Marginalize PZ and TZ for incompletely annotated patients.
+    # Regrouper PZ et TZ si la frontière interne manque.
     z = logits.float()
     binary = torch.stack((z[:, 0], z[:, 1:].logsumexp(1)), dim=1)
     ce = F.cross_entropy(z, y, reduction="none")

@@ -1,15 +1,13 @@
 """Revue locale sans entraînement, sans export et sans modification des volumes."""
 import argparse
 import csv
-import os
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import nibabel as nib
 import numpy as np
 
-HERE = Path(__file__).resolve().parent
-DEFAULT = Path.home() / "Desktop/Mini Project IRM/Mini Project IRM Prostate/Mini Project IRM Prostate/Task05_Prostate"
+from .folds import HERE, ROOT
 
 
 def review(root, patient="prostate_24", base=HERE):
@@ -63,7 +61,7 @@ def review(root, patient="prostate_24", base=HERE):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--root", type=Path, default=Path(os.getenv("TASK05_ROOT", DEFAULT)))
+    parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--patient", default="prostate_24")
     args = parser.parse_args()
     review(args.root, args.patient)

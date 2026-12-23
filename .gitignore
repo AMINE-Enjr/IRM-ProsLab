@@ -42,3 +42,7 @@ __pycache__/
 Thumbs.db
 ._*
 /liste_commit.txt
+
+*.rar
+*.ckpt
+*.safetensors

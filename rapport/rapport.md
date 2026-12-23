@@ -1,8 +1,10 @@
+> Document préparatoire de HAIDA Mouad. Les statuts sont ceux du jalon initial. Voir le [rapport final](remise/Rapport_final.pdf).
+
 # IRM-ProsLab — Rapport sur la segmentation et la volumétrie prostatique
 
 **Mini-projet de traitement d’images médicales**  
-**Membre 2 — branche `rapport` : Moad**  
-**Équipe : Sghossi (branche `unet`), Moad (branche `rapport`), Amine (phase 2 et phase 3)**
+**Membre 2 — branche `rapport` : HAIDA Mouad**
+**Équipe : SGHOUSSI Mohamed Amine (branche `unet`), HAIDA Mouad (branche `rapport`), Amine (phase 2 et phase 3)**
 
 > **Statut du document.** Ce rapport utilise uniquement des valeurs présentes dans les fichiers du dépôt ou recalculées directement depuis ces fichiers. Les résultats de la phase 3 sont disponibles dans `results/phase3/` et intégrés à la section 8. Les résultats de la phase 4 (U-Net MONAI) ne sont pas encore disponibles : ils sont signalés par **À COMPLÉTER**. Les mesures manuelles de la phase 3 restent aussi **À COMPLÉTER**. Les moyennes recalculées dans ce rapport sont des moyennes arithmétiques simples des colonnes indiquées, sans arrondi avant le calcul.
 
@@ -21,7 +23,7 @@ Pour répondre à cette question, le projet est organisé en quatre phases :
 1. **Phase 1** : établir les références, décrire les données et calculer les volumes de référence.
 2. **Phase 2** : développer et évaluer deux méthodes de segmentation classique, avec une initialisation manuelle ou automatique.
 3. **Phase 3** : comparer le volume par comptage des voxels à l’estimation par ellipsoïde, avec analyses de Bland-Altman, tests statistiques et étude de l’anisotropie (travail d’Amine, section 8).
-4. **Phase 4** : développer une segmentation par intelligence artificielle avec MONAI et U-Net. **Statut : À COMPLÉTER** (travail de Sghossi, branche `unet`).
+4. **Phase 4** : développer une segmentation par intelligence artificielle avec MONAI et U-Net. **Statut : À COMPLÉTER** (travail de SGHOUSSI Mohamed Amine, branche `unet`).
 
 Le présent rapport couvre l’introduction, le contexte médical, les données, la méthode d’évaluation, les résultats vérifiés de la phase 2, les résultats de la phase 3 (section 8), les limites, l’éthique et le pitch de 5 minutes.
 
@@ -543,7 +545,7 @@ Le fichier `results/phase3/BONUS_PSA_FICTIF.csv` calcule une **densité fictive*
 ### 10.1. Déclaration d’usage de l’IA générative
 
 - **Codex** a aidé à écrire, tester et documenter le code et la documentation du projet (voir `README_Python.md`).
-- **Ce rapport** a été rédigé avec l’aide d’un assistant d’IA (Freebuff) à partir des fichiers du dépôt. Les chiffres ont été recalculés depuis les CSV et relus par l’équipe. **Moad reste responsable de la validation finale du texte.**
+- **Ce rapport** a été rédigé avec l’aide d’un assistant d’IA (Freebuff) à partir des fichiers du dépôt. Les chiffres ont été recalculés depuis les CSV et relus par l’équipe. **HAIDA Mouad reste responsable de la validation finale du texte.**
 - **Claude** : usage à confirmer par l’équipe — **À COMPLÉTER**.
 
 ---
@@ -552,8 +554,8 @@ Le fichier `results/phase3/BONUS_PSA_FICTIF.csv` calcule une **densité fictive*
 
 | Membre | Branche | Travail |
 |---|---|---|
-| **Sghossi** | `unet` | Phase 4 : segmentation par intelligence artificielle avec MONAI et U-Net. Résultats **À COMPLÉTER**. |
-| **Moad** | `rapport` | Introduction, problématique, contexte médical, données, éthique et pitch de 5 minutes. |
+| **SGHOUSSI Mohamed Amine** | `unet` | Phase 4 : segmentation par intelligence artificielle avec MONAI et U-Net. Résultats **À COMPLÉTER**. |
+| **HAIDA Mouad** | `rapport` | Introduction, problématique, contexte médical, données, éthique et pitch de 5 minutes. |
 | **Amine** | `phase3-volumes` | Fin de la phase 2 (validation des résultats et des échecs), puis phase 3 : volumes, comparaison voxels / ellipsoïde, Bland-Altman, tests statistiques, anisotropie, erreurs apex/milieu/base, synthèse `results/phase3/synthese.html` (section 8). |
 
 ---
