@@ -1,10 +1,13 @@
 """Démonstration locale sur les 32 IRM annotées du projet."""
+import io
+
 import streamlit as st
 import matplotlib.pyplot as plt
 import numpy as np
 import nibabel as nib
 from src.comparaison import prevoir
 from src.geometrie import mesurer_masque
+from src.reconstruction3d import figure as figure3d
 from controle_unet import RACINE, DONNEES, POIDS, charger, predire, manifest, lire, dice, PARTIAL
 
 st.set_page_config(page_title="IRM prostatique", layout="wide")
@@ -36,6 +39,15 @@ def calculer(nom, pli, entree, classiques, reseau):
         masques = prevoir(image, *points)
         sorties.update({"A · Croissance": masques["A"], "B · Contour actif": masques["B"]})
     return sorties, epoque
+
+
+@st.cache_data(max_entries=6, show_spinner="Reconstruction de la surface 3D…")
+def rendre3d(zones, pas, titre):
+    fig, _ = figure3d(zones, pas, titre)
+    tampon = io.BytesIO()
+    fig.savefig(tampon, format="png", dpi=150, facecolor=fig.get_facecolor())
+    plt.close(fig)
+    return tampon.getvalue()
 
 
 st.title("IRM de la prostate")
@@ -104,3 +116,7 @@ if afficher and nom in PARTIAL:
     st.info("Annotation TZ absente. Seule la prostate entière est évaluée.")
 elif afficher and choix == "U-Net":
     st.write(" · ".join(f"Dice {zone} {dice(masque == i, expert == i):.4f}" for i, zone in [(1, "PZ"), (2, "TZ")]))
+if st.checkbox("Reconstruction 3D", False):
+    st.image(rendre3d(masque, pas, f"{choix} · Reconstruction 3D"))
+    st.caption("Surface lisse calculée sur une grille de 1 mm à partir de la segmentation affichée. "
+               "Turquoise · PZ   /   Orange · TZ pour une annotation à deux zones.")
