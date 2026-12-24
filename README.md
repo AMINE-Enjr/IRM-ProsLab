@@ -35,6 +35,20 @@ Pour activer le U-Net, placer les cinq dossiers numérotés de 1 à 5 dans `data
 
 La commande `python controle_unet.py` recalcule les Dice sur processeur dans `results/controle_unet/verification_cpu.csv`. Les écarts sont calculés par rapport à [l’évaluation initiale](unet/bilan/sources/patients.csv). Chaque patient passe par le modèle du pli qui l’a exclu de l’apprentissage et de la validation interne. Les cas 18 et 32 comptent uniquement pour la glande entière.
 
+## Reconstruction 3D
+
+La commande `python -m src.reconstruction3d` reconstruit la surface 3D des 32 masques experts. Elle écrit une figure par patient et le tableau `results/reconstruction_3d/mesures_3d.csv` (volumes par voxels et par maillage, aires de surface). Le rendu montre la PZ en turquoise et la TZ en orange ; les cas 18 et 32 sont affichés en une seule surface. Pour un seul patient : `python -m src.reconstruction3d --cas prostate_06`. Les cas sont traités en parallèle sur tous les cœurs (option `--travailleurs`) et les maillages sont partagés entre la mesure et la figure : environ 35 s pour les 32 cas sur deux cœurs, contre environ 100 s avant. La démonstration Streamlit propose aussi la case « Reconstruction 3D » ; sa figure est mise en cache par patient.
+
+## Intervalles de confiance
+
+La commande `python -m src.intervalles` ajoute des intervalles de confiance à 95 % aux moyennes des résultats existants, sans réentraînement. Elle tire 10 000 échantillons avec remise parmi les patients (graine 42) et prend les percentiles 2,5 % et 97,5 %. Les sorties sont `results/incertitude/resume_ic.csv`, `results/incertitude/comparaisons_appariees.csv` et les figures `ic_dice.png` et `ecarts_apparies.png`. Les patients sans valeur (masque vide ou zone absente) sont exclus et le nombre n est indiqué pour chaque ligne.
+
+Les gains appariés de V2 face à V1 et aux méthodes A et B sont testés par un Wilcoxon signé exact, avec correction de Holm sur les cinq comparaisons. Les gains bruts sont contrôlés contre le bilan U-Net publié. Les tableaux prêts pour la soutenance sont dans l'[annexe Incertitude](rapport/annexe_incertitude.md).
+
+## Contrôle rapide
+
+La commande `python -m src.verifier` contrôle en une fois la cohérence des résultats, sans ouvrir les IRM : effectifs du bilan, 32 reconstructions 3D et leurs figures, recalcul des intervalles, liens locaux du README. Le code de sortie vaut 0 si tout est cohérent.
+
 ## Reproduire les analyses classiques
 
 Installer les dépendances avec `python -m pip install -r requirements.txt`. Vérifier le code classique avec `python -m unittest discover -s tests -v` et recalculer les trois mesures avec `python -m src.comparer_manuel`. Les tests du réseau nécessitent son environnement dédié. Consulter les guides avant tout réentraînement.
