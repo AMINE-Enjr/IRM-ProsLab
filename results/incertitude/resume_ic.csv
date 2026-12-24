@@ -1,0 +1,15 @@
+﻿famille;modele;metrique;n;moyenne;ic_bas;ic_haut;ecart_type
+Dice (%);U-Net V2;Dice glande entière;32;82,653;79,727;85,214;7,998
+Dice (%);U-Net V2;Dice zone périphérique (PZ);30;51,675;44,590;58,218;19,609
+Dice (%);U-Net V2;Dice zone transitionnelle (TZ);30;77,853;73,946;81,237;10,495
+Dice (%);U-Net V1;Dice glande entière;32;71,678;65,685;76,803;16,373
+Dice (%);Classique A;Dice glande entière (28 patients communs);28;64,560;57,768;70,421;17,479
+Dice (%);Classique B;Dice glande entière (28 patients communs);28;67,353;63,253;71,161;10,962
+Volume (%);Classique A;Erreur absolue de volume (28 cas);28;40,568;26,175;58,950;45,315
+Volume (%);Classique A;Erreur signée de volume (28 cas);28;2,389;-18,653;26,590;61,272
+Distance (mm);Classique A;Distance de Hausdorff;27;17,261;15,583;19,040;4,698
+Distance (mm);Classique A;Distance HD95;27;12,346;10,832;14,041;4,367
+Volume (%);Classique B;Erreur absolue de volume (28 cas);28;49,022;31,230;72,612;57,045
+Volume (%);Classique B;Erreur signée de volume (28 cas);28;24,530;0,323;52,804;71,570
+Distance (mm);Classique B;Distance de Hausdorff;28;16,939;15,175;18,812;4,923
+Distance (mm);Classique B;Distance HD95;28;12,840;11,321;14,523;4,346

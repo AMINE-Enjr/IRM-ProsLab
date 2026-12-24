@@ -1,0 +1,6 @@
+﻿comparaison;n;moyenne_base_pct;moyenne_comparee_pct;gain_points;ic_bas;ic_haut;hausses;baisses;W;p_wilcoxon;p_holm
+V2 − V1 · glande entière;32;71,68;82,65;10,98;6,962;15,67;28;4;28;6,906e-07;6,906e-07
+V2 − V1 · PZ;30;0,05875;51,68;51,62;44,41;58,3;30;0;0;1,863e-09;9,313e-09
+V2 − V1 · TZ;30;66,3;77,85;11,56;8,131;15,27;27;3;15;2,552e-07;5,104e-07
+V2 − A · glande entière (28 cas);28;64,56;82,28;17,72;12,3;24,51;27;1;6;1,043e-07;3,129e-07
+V2 − B · glande entière (28 cas);28;67,35;82,28;14,92;11,51;18,34;27;1;3;3,725e-08;1,49e-07

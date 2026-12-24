@@ -1,6 +1,8 @@
 /data/*
 !/data/README.md
-/results/
+/results/*
+!/results/reconstruction_3d/
+!/results/incertitude/
 *.nii
 *.nii.gz
 *.dcm
